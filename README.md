@@ -13,7 +13,7 @@ Desarrollo de un procesador **Harvard monociclo de 16 bits**, basado en la consi
 | 3 | Datapath | Documentado; simulador funcional probado, Logisim pendiente |
 | 4 | ALU y flags | Documentado; 16.972 verificaciones de software correctas, Logisim pendiente |
 | 5 | Unidad de control | Documentada; 131.072 combinaciones IR/Z validadas por software |
-| 6 | Circuito en Logisim Evolution | **Conectividad corregida (19/11/2026)**; pendiente validación funcional en Logisim |
+| 6 | Circuito en Logisim Evolution | **v3 reconstruida sin túneles (27/11/2026)**; auditoría del XML correcta, simulación oficial pendiente |
 | 7 | Programa de búsqueda y pruebas | Programa ilustrativo incorporado en ROM; pruebas integradas pendientes |
 | 8 | Documentación de entrega | Pendiente |
 
@@ -24,10 +24,11 @@ Desarrollo de un procesador **Harvard monociclo de 16 bits**, basado en la consi
 - [Paso 3: datapath monociclo y rutas de datos](docs/03-datapath.md)
 - [Paso 4: ALU de 16 bits y flags](docs/04-alu-flags.md)
 - [Paso 5: unidad de control combinacional](docs/05-unidad-control.md)
-- [Paso 6: Logisim Evolution, estructura y prueba manual](docs/06-logisim.md)
-- [Prototipo de Logisim (`.circ`, conexiones corregidas 19/11/2026)](logisim/cpu16_harvard_prototipo.circ)
+- [Paso 6: reconstrucción y auditoría v3](docs/06-logisim-v3.md)
+- **[Circuito vigente CPU16 Harvard v3 (.circ)](logisim/CPU16_Harvard_v3.circ)**
+- [Documento histórico v1/v2 (no usar para pruebas)](docs/06-logisim.md)
 - [Imagen de programa ROM (`.hex`)](rom/programa_busqueda.hex)
-- [Generador reproducible del circuito](tools/build_logisim.py)
+- [Generador histórico de v1/v2](tools/build_logisim.py) (no regenera v3; el nuevo generador se entregó en el ZIP de esta revisión)
 
 ## Código y verificación
 
@@ -43,7 +44,7 @@ python tests/verificar_control.py
 - `tests/alu_16.py` y `tests/verificar_alu.py`: ALU combinacional y pruebas con casos límite/aleatorios (16.972 comprobaciones).
 - `tests/unidad_control.py` y `tests/verificar_control.py`: decodificador combinacional de referencia y tabla exhaustiva de las 65.536 instrucciones por ambos valores de Z (131.072 casos).
 
-Estos programas son **modelos de referencia**. Existe un primer circuito editable en `logisim/` cuya estructura se revisó estáticamente; la simulación real en Logisim Evolution sigue pendiente.
+Estos programas son **modelos de referencia**. La v3 del circuito está cableada sin túneles y se ha comprobado con un modelo independiente extraído directamente de su XML; la simulación real en Logisim Evolution sigue pendiente.
 
 ## Fuentes
 
